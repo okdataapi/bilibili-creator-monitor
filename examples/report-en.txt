@@ -1,0 +1,28 @@
+Bilibili creator monitor, run 2026-11-23 18:10 China time (first run)
+
+Creators (change since their previous snapshot):
+  creator           UID         followers  change  videos  change  total likes
+  罗翔说刑法        517327498  32,180,766       -     498       -  101,190,452
+  央视新闻          456664753  25,024,971       -  11,328       -  513,614,964
+  影视飓风          946974     19,162,175       -     939       -  132,819,766
+  老师好我叫何同学  163637592  13,080,521       -     102       -   67,103,295
+
+Videos posted in the last 7 days: 6
+  影视飓风 · posted 2026-11-17 17:00 · 2,208,985 views · 71,947 likes · 15,714 coins · 12,790 favorites
+    失败公司的成功产品？GoPro相机评测…
+    https://www.bilibili.com/video/BV17osu6pEP9
+  央视新闻 · posted 2026-11-23 09:46 · 44,798 views · 4,193 likes · 323 coins · 526 favorites
+    从长期卧床到重拾生活自理能力！脑机接口技术让他们重新拥抱生活
+    https://www.bilibili.com/video/BV1K5ynz8EwW
+  央视新闻 · posted 2026-11-23 10:40 · 26,741 views · 3,396 likes · 38 coins · 281 favorites
+    APEC的深圳启示：如何把一座城变成创新试验场？
+    https://www.bilibili.com/video/BV148yJz8E9f
+  央视新闻 · posted 2026-11-23 09:30 · 25,284 views · 3,297 likes · 338 coins · 276 favorites
+    重新介绍一下，她叫段睿，不止“蔡磊之妻”丨相对论
+    https://www.bilibili.com/video/BV1ndy5zTEMH
+  央视新闻 · posted 2026-11-23 08:55 · 13,393 views · 2,201 likes · 44 coins · 154 favorites
+    【财经老王】宏观数据和个体微观的温差来自哪儿？
+    https://www.bilibili.com/video/BV1iYynzjE93
+  ...and 1 more in videos.csv
+
+First snapshot saved. Run it again tomorrow to see new videos, the biggest movers and how followers changed.
