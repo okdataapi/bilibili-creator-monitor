@@ -6,7 +6,7 @@ Each run appends one row per creator to <out>/creators.csv (followers, videos, t
 to videos.csv (views, likes, coins, favorites, shares, comments, danmaku), then reports how each creator's numbers
 moved since the previous run, the videos uploaded since then, and the videos that gained the most views.
 
-Data comes from the okdata API (https://okdata.online/?src=gh-bilibili-creator-monitor): $0.002 per call; per
+Data comes from the okdata API (https://okdata.online/?src=gh-bilibili-creator-monitor): $0.0025 per call; per
 creator one call for the profile, one for the list of uploads and one per video. Python 3.9+, standard library
 only. The key goes in the OKDATA_API_KEY environment variable.
 
@@ -37,11 +37,11 @@ from urllib.request import Request, urlopen
 VERSION = "0.1.0"
 SOURCE = "gh-bilibili-creator-monitor"
 API = os.environ.get("OKDATA_BASE_URL", "https://api.okdata.online").rstrip("/")
-PROFILE = "bilibili.users.get"
-UPLOADS = "bilibili.users.videos.list"
-VIDEO = "bilibili.videos.get"
+PROFILE = "bilibili.get.user"
+UPLOADS = "bilibili.list.user_videos"
+VIDEO = "bilibili.get.video"
 # Fallback prices (USD) if the free catalog cannot be read; the live catalog wins.
-PRICES = {PROFILE: Decimal("0.002"), UPLOADS: Decimal("0.002"), VIDEO: Decimal("0.002")}
+PRICES = {PROFILE: Decimal("0.0025"), UPLOADS: Decimal("0.0025"), VIDEO: Decimal("0.0025")}
 FIELDS = {
     "creators": ["run_at", "creator", "name", "followers", "videos", "likes", "fetched_at"],
     "videos": ["run_at", "creator", "bvid", "url", "title", "published_at", "duration_s", "views", "likes", "coins",
@@ -150,7 +150,8 @@ class Okdata:
         """Current prices from the free catalog (no key needed); the built-in table if it cannot be read."""
         try:
             data = request_json(f"{API}/v1/catalog", self._headers(None), self.sleep)["data"]
-            live = {e["id"]: dollars(e.get("maxCharge")) for e in data["endpoints"]}
+            live = {name: dollars(e.get("maxCharge")) for e in data["endpoints"]
+                    for name in [e["id"], *(e.get("previousIds") or [])]}
             self.caps = {k: live.get(k) or v for k, v in PRICES.items()}
         except (ApiError, KeyError, TypeError, AttributeError):
             self.caps = dict(PRICES)
@@ -652,7 +653,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(
         allow_abbrev=False,
         description="Track Bilibili creators (UP 主) and their newest videos: followers, new uploads, views, likes, "
-                    "coins and favorites over time (okdata API, $0.002 per call).")
+                    "coins and favorites over time (okdata API, $0.0025 per call).")
     p.add_argument("--creator", action="append", type=creator, metavar="UID",
                    help="a creator's UID (mid) or space.bilibili.com link (repeat for more)")
     p.add_argument("--videos", type=between(0, 60), default=DEFAULT_VIDEOS, metavar="N",

@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -40,9 +41,9 @@ def n(value: str):
 class MonitorTest(unittest.TestCase):
     def setUp(self) -> None:
         self.bump = 0  # views added to every video, to stand in for a day later
-        self.api = MockOkdata({"/v1/bilibili/users/get": self.profile,
-                               "/v1/bilibili/users/videos/list": self.uploads,
-                               "/v1/bilibili/videos/get": self.video})
+        self.api = MockOkdata({"/v1/bilibili/get/user": self.profile,
+                               "/v1/bilibili/list/user_videos": self.uploads,
+                               "/v1/bilibili/get/video": self.video})
         tool.API = self.api.url
         self.tmp = tempfile.TemporaryDirectory()
         self.out = Path(self.tmp.name) / "data"
@@ -96,8 +97,8 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(saved, [{k: v for k, v in r.items() if k != "fetched_at"} for r in VIDEOS])
         self.assertEqual(len(self.api.paid()), len(MIDS) * 2 + len(VIDEOS))
         self.assertTrue(all(r["headers"].get("idempotency-key") for r in self.api.paid()))
-        self.assertTrue(all(r["query"].get("view") == "full" for r in self.api.paid() if r["path"].endswith("get")
-                            and "videos" in r["path"]))
+        self.assertTrue(all(r["query"].get("view") == "full" for r in self.api.paid()
+                            if r["path"] == "/v1/bilibili/get/video"))
         self.assertIn(f"spent ${tool.usd(sum(tool.PRICES[tool.VIDEO] for _ in self.api.paid()))}", log)
 
     def test_the_second_day_reports_movers(self) -> None:
@@ -116,6 +117,13 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(code, 0, log)
         self.assertEqual(self.api.paid(), [])
         self.assertIn(f"at most {len(MIDS) * 7} call(s)", log)
+
+    def test_a_price_listed_under_an_earlier_id_is_found(self) -> None:
+        self.api.prices = {"bilibili.renamed.video": "0.05"}
+        self.api.previous = {"bilibili.renamed.video": [tool.VIDEO]}
+        caps = tool.Okdata(None).prices()
+        self.assertEqual(caps[tool.VIDEO], Decimal("0.05"))
+        self.assertEqual(caps[tool.PROFILE], tool.PRICES[tool.PROFILE])  # not in the catalog
 
     def test_over_budget_calls_nothing(self) -> None:
         code, _, log = self.run_tool(*self.args(), "--budget", "0.01")

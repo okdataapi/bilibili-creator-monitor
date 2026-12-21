@@ -48,7 +48,7 @@ Videos posted in the last 7 days: 6
 First snapshot saved. Run it again tomorrow to see new videos, the biggest movers and how followers changed.
 ```
 
-**How much**: $0.002 per call; per creator one call for the profile, one for its uploads and one per video. Four creators with 5 videos each is 28 calls, $0.056. Run it once a day: the API may answer a repeat within a few hours from its cache (profiles up to 6 hours, video stats up to 1 hour), and `fetched_at` says when the numbers were read.
+**How much**: $0.0025 per call; per creator one call for the profile, one for its uploads and one per video. Four creators with 5 videos each is 28 calls, $0.07. Run it once a day: the API may answer a repeat within a few hours from its cache (profiles up to 6 hours, video stats up to 1 hour), and `fetched_at` says when the numbers were read.
 
 **Where the data comes from**: the okdata API ([okdata.online](https://okdata.online/?src=gh-bilibili-creator-monitor), not affiliated with Bilibili). The API key goes in the `OKDATA_API_KEY` environment variable. A new key comes with $0.20 of free credit.
 
@@ -190,7 +190,7 @@ UP 主（和它上一次的记录相比）：
 第一份快照已存下。明天再跑一次，就能看到新视频、播放涨得最多的视频和粉丝变化。
 ```
 
-**价格**：每次调用 $0.002；每个 UP 主一次 profile 调用、一次 uploads 调用，再加上每个视频一次 detail 调用。4 个 UP 主各拿 5 个视频，28 次调用，$0.056。建议一天跑一次：几小时内重复的请求可能直接用缓存回答（UP 主资料最长 6 小时，视频数据最长 1 小时），`fetched_at` 写明数字是什么时候读的。
+**价格**：每次调用 $0.0025；每个 UP 主一次 profile 调用、一次 uploads 调用，再加上每个视频一次 detail 调用。4 个 UP 主各拿 5 个视频，28 次调用，$0.07。建议一天跑一次：几小时内重复的请求可能直接用缓存回答（UP 主资料最长 6 小时，视频数据最长 1 小时），`fetched_at` 写明数字是什么时候读的。
 
 **数据来源**：okdata API（[okdata.online/zh](https://okdata.online/zh/?src=gh-bilibili-creator-monitor)，和 B 站官方无关）。API Key 放在 `OKDATA_API_KEY` 环境变量里。新 key 自带 $0.20 试用额度。
 
