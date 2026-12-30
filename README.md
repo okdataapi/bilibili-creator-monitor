@@ -50,7 +50,7 @@ First snapshot saved. Run it again tomorrow to see new videos, the biggest mover
 
 **How much**: $0.0025 per call; per creator one call for the profile, one for its uploads and one per video. Four creators with 5 videos each is 28 calls, $0.07. Run it once a day: the API may answer a repeat within a few hours from its cache (profiles up to 6 hours, video stats up to 1 hour), and `fetched_at` says when the numbers were read.
 
-**Where the data comes from**: the okdata API ([okdata.online](https://okdata.online/?src=gh-bilibili-creator-monitor), not affiliated with Bilibili). The API key goes in the `OKDATA_API_KEY` environment variable. A new key comes with $0.20 of free credit.
+**Where the data comes from**: the okdata API ([okdata.online](https://okdata.online/?src=gh-bilibili-creator-monitor), not affiliated with Bilibili). The API key goes in the `OKDATA_API_KEY` environment variable. A new account usually comes with $0.20 of free credit.
 
 **An actual run**: the report above was generated from one real run (23 calls, $0.044); the CSVs it saved are in [`examples/`](examples/). In that run the upload list of 老师好我叫何同学 timed out, so it has a profile row and no video rows.
 
@@ -153,7 +153,7 @@ The same Bilibili endpoints are also available through okdata's remote MCP serve
 ## 快速开始
 
 ```bash
-export OKDATA_API_KEY=okd_...  # 在 okdata.online 注册拿 Key（新 key 自带 $0.20 试用额度）
+export OKDATA_API_KEY=okd_...  # 在 okdata.online 注册拿 Key（新注册的账户一般自带 $0.20 试用额度）
 python3 monitor.py --creator 946974 --creator 517327498 --videos 5 --lang zh
 ```
 
@@ -192,7 +192,7 @@ UP 主（和它上一次的记录相比）：
 
 **价格**：每次调用 $0.0025；每个 UP 主一次 profile 调用、一次 uploads 调用，再加上每个视频一次 detail 调用。4 个 UP 主各拿 5 个视频，28 次调用，$0.07。建议一天跑一次：几小时内重复的请求可能直接用缓存回答（UP 主资料最长 6 小时，视频数据最长 1 小时），`fetched_at` 写明数字是什么时候读的。
 
-**数据来源**：okdata API（[okdata.online/zh](https://okdata.online/zh/?src=gh-bilibili-creator-monitor)，和 B 站官方无关）。API Key 放在 `OKDATA_API_KEY` 环境变量里。新 key 自带 $0.20 试用额度。
+**数据来源**：okdata API（[okdata.online/zh](https://okdata.online/zh/?src=gh-bilibili-creator-monitor)，和 B 站官方无关）。API Key 放在 `OKDATA_API_KEY` 环境变量里。新注册的账户一般自带 $0.20 试用额度。
 
 **真实运行**：上面的报告从一次真实运行生成（23 次调用，$0.044）；存下的 CSV 在 [`examples/`](examples/)。那次运行里老师好我叫何同学的投稿列表超时，所以它只有 UP 主那一行，没有视频行。
 
